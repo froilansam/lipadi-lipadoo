@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Avenir Next", sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Avenir Next", sans-serif;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-cloud: var(--cloud);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+}
+
+:root {
+  --paper: oklch(0.975 0.008 230);
+  --cloud: oklch(0.93 0.02 235);
+  --ink: oklch(0.26 0.05 255);
+  --muted: oklch(0.47 0.03 250);
+  --rule: oklch(0.86 0.02 240);
+  --accent: oklch(0.56 0.17 42);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: oklch(0.21 0.035 258);
+  --cloud: oklch(0.29 0.04 255);
+  --ink: oklch(0.95 0.01 230);
+  --muted: oklch(0.75 0.025 240);
+  --rule: oklch(0.36 0.035 255);
+  --accent: oklch(0.77 0.14 55);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.reply-prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-bullets: var(--accent);
+  --tw-prose-counters: var(--accent);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-hr: var(--rule);
+  --tw-prose-th-borders: var(--rule);
+  --tw-prose-td-borders: var(--rule);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--ink);
+}
+
+.reply-prose :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.rise {
+  animation: rise 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fly {
+  animation: fly 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* translate, not transform: tailwind's rotate-90 would turn a transform sideways */
+@keyframes fly {
+  0% {
+    opacity: 0;
+    translate: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 5rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .fly {
+    animation: none;
+  }
+}
